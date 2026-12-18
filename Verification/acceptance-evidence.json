@@ -1,0 +1,319 @@
+{
+  "sourceCommit": "d642815fbfb069d13d675c74d058b72047d7f981",
+  "checks": [
+    {
+      "id": "build-final",
+      "kind": "build",
+      "requirement": "使用默认签名行为构建 iOS 主应用",
+      "status": "passed",
+      "command": "xcodebuild -project ImageZhangshijieVmlsv.xcodeproj -scheme ImageZhangshijieVmlsv -configuration Debug -destination 'platform=iOS Simulator,id=C77C9031-1D55-4C92-83DF-0300CFC22F42' -derivedDataPath ./DerivedData build",
+      "evidence": ["Verification/logs/build-final.log"]
+    },
+    {
+      "id": "device-family-extensions",
+      "kind": "build",
+      "requirement": "仅 iPhone、扩展白名单、Bundle ID 与签名配置",
+      "status": "passed",
+      "evidence": [
+        "Verification/logs/static-checks.log",
+        "Verification/app-extension-validation.json"
+      ]
+    },
+    {
+      "id": "splash-gif",
+      "kind": "static",
+      "requirement": "开屏 GIF 220×220、3 帧、每帧 0.04s、无限循环",
+      "status": "passed",
+      "evidence": ["Verification/logs/gif-check.txt", "Verification/screenshots/00-splash.png"]
+    },
+    {
+      "id": "tabbar-bottom-safe-area",
+      "kind": "visual",
+      "requirement": "TabBar 背景延伸至屏幕底边，栏内容位于安全区域上方，内容不被栏覆盖",
+      "page": "Main TabBar",
+      "state": "指南针页 + 已滚动页面",
+      "device": "iPhone 16 Pro (402×874 pt @3x)",
+      "aspects": {"layout": "passed", "contentVisibility": "passed"},
+      "status": "passed",
+      "evidence": [
+        "Verification/logs/tabbar-pixels.txt",
+        "Verification/screenshots/uitest/10-compass.png",
+        "Verification/logs/uitest-final-unsubscribed.log"
+      ]
+    },
+    {
+      "id": "onboarding-route",
+      "kind": "route",
+      "requirement": "首次启动 3 页引导：2 页功能引导 + 订阅页；继续按钮推进，关闭订阅页完成引导",
+      "entry": "冷启动 → 继续 → 继续 → 关闭订阅页",
+      "expectedTarget": "第 1 页指南针 → 第 2 页水印相机 → 第 3 页订阅页 → 主界面",
+      "observedTarget": "第 1 页指南针 → 第 2 页水印相机 → 第 3 页订阅页 → 使用须知 → 主界面",
+      "status": "passed",
+      "evidence": [
+        "Verification/screenshots/uitest/01-onboarding-page1.png",
+        "Verification/screenshots/uitest/02-onboarding-page2.png",
+        "Verification/screenshots/uitest/03-onboarding-subscription.png",
+        "Verification/logs/uitest-final-unsubscribed.log"
+      ]
+    },
+    {
+      "id": "usage-notice",
+      "kind": "visual",
+      "requirement": "首次使用须知浮层、两处协议链接、同意与拒绝",
+      "page": "使用须知",
+      "state": "首次进入主界面",
+      "device": "iPhone 16 Pro",
+      "aspects": {"layout": "passed", "typography": "passed", "contentVisibility": "passed"},
+      "status": "passed",
+      "evidence": ["Verification/screenshots/uitest/04-usage-notice.png"]
+    },
+    {
+      "id": "usage-reject-route",
+      "kind": "route",
+      "requirement": "点击残忍拒绝立即退出，重新打开仍进入首次流程",
+      "entry": "使用须知 → 残忍拒绝",
+      "expectedTarget": "应用退出，重启回到引导",
+      "observedTarget": "应用退出，重启回到引导",
+      "status": "passed",
+      "evidence": ["Verification/logs/uitest-reject.log"]
+    },
+    {
+      "id": "tab-routes",
+      "kind": "route",
+      "requirement": "五页签可切换；首次进入展示事件；二级页隐藏 TabBar",
+      "entry": "TabBar：指南针/水平仪/计时器/天气地图/水印相机",
+      "expectedTarget": "五个对应页面",
+      "observedTarget": "五个对应页面，二级页无 TabBar",
+      "status": "passed",
+      "evidence": [
+        "Verification/screenshots/uitest/10-compass.png",
+        "Verification/screenshots/uitest/11-level.png",
+        "Verification/screenshots/uitest/13-sensor-after-gate-close.png",
+        "Verification/screenshots/uitest/14-weather-map.png",
+        "Verification/screenshots/uitest/18-watermark-list.png",
+        "Verification/logs/uitest-final-unsubscribed.log"
+      ]
+    },
+    {
+      "id": "compass-page",
+      "kind": "visual",
+      "requirement": "指南针表盘、方向、四组读数、地址与设置入口",
+      "page": "指南针",
+      "state": "模拟器无定位样本：北 0°、读数占位、未知位置",
+      "device": "iPhone 16 Pro",
+      "aspects": {"layout": "passed", "typography": "passed", "icons": "passed", "contentVisibility": "passed"},
+      "status": "passed",
+      "evidence": ["Verification/screenshots/uitest/10-compass.png"]
+    },
+    {
+      "id": "level-page",
+      "kind": "visual",
+      "requirement": "水平仪读数条、圆盘、中心标记与气泡",
+      "page": "水平仪",
+      "state": "模拟器姿态为 0，气泡位于中心绿色",
+      "device": "iPhone 16 Pro",
+      "aspects": {"layout": "passed", "typography": "passed", "contentVisibility": "passed"},
+      "status": "passed",
+      "evidence": ["Verification/screenshots/uitest/11-level.png", "Verification/logs/tabbar-pixels.txt"]
+    },
+    {
+      "id": "sensor-gate-close",
+      "kind": "route",
+      "requirement": "未订阅点击开始记录 → 全屏订阅页；关闭不续接、不开始记录",
+      "entry": "计时器页 → 开始记录",
+      "expectedTarget": "全屏订阅页；关闭后计时器 00:00:00.000",
+      "observedTarget": "全屏订阅页；关闭后计时器 00:00:00.000，按钮仍为开始记录",
+      "status": "passed",
+      "evidence": [
+        "Verification/screenshots/uitest/12-sensor-gate.png",
+        "Verification/screenshots/uitest/13-sensor-after-gate-close.png",
+        "Verification/logs/uitest-final-unsubscribed.log"
+      ]
+    },
+    {
+      "id": "sensor-history",
+      "kind": "visual",
+      "requirement": "历史记录 push、92pt 行、日期/时长、左滑删除无二次确认",
+      "page": "历史记录",
+      "state": "预置 2 条记录；删除 1 条后剩 1 条",
+      "device": "iPhone 16 Pro",
+      "aspects": {"layout": "passed", "typography": "passed", "contentVisibility": "passed"},
+      "status": "passed",
+      "evidence": [
+        "Verification/screenshots/uitest/40-history-populated.png",
+        "Verification/screenshots/uitest/41-history-after-delete.png",
+        "Verification/logs/uitest-history.log"
+      ]
+    },
+    {
+      "id": "weather-map",
+      "kind": "visual",
+      "requirement": "地图壳、地址标签、两模式、分隔线、3–4 个图层项与标注重建",
+      "page": "天气地图",
+      "state": "模拟器无定位样本；公开降水数据已加载并显示等级气泡",
+      "device": "iPhone 16 Pro",
+      "aspects": {"layout": "passed", "typography": "passed", "icons": "passed", "contentVisibility": "passed"},
+      "status": "passed",
+      "evidence": ["Verification/screenshots/uitest/14-weather-map.png", "Verification/logs/uitest-final-unsubscribed.log"]
+    },
+    {
+      "id": "weather-gates",
+      "kind": "route",
+      "requirement": "未订阅图层/预警操作 → 全屏订阅页；关闭不续接",
+      "entry": "天气地图 → 降水图层；天气预警",
+      "expectedTarget": "全屏订阅页",
+      "observedTarget": "全屏订阅页，关闭后仍在天气地图",
+      "status": "passed",
+      "evidence": [
+        "Verification/screenshots/uitest/15-weather-layer-gate.png",
+        "Verification/screenshots/uitest/16-weather-alert-gate.png",
+        "Verification/screenshots/uitest/17-weather-after-gate-close.png",
+        "Verification/logs/uitest-final-unsubscribed.log"
+      ]
+    },
+    {
+      "id": "weather-alerts",
+      "kind": "route",
+      "requirement": "天气预警模态列表",
+      "entry": "天气地图 → 天气预警（已订阅测试夹具）",
+      "expectedTarget": "预警模态页",
+      "observedTarget": "预警模态页，可关闭",
+      "status": "passed",
+      "evidence": ["Verification/screenshots/uitest/33-weather-alerts.png", "Verification/logs/uitest-entitled.log"]
+    },
+    {
+      "id": "watermark-list",
+      "kind": "visual",
+      "requirement": "8 个活水印样式格、两列 15pt 间距/内缩、128pt 高、2pt 描边",
+      "page": "水印相机（样式列表）",
+      "state": "8 个样式全部展示",
+      "device": "iPhone 16 Pro",
+      "aspects": {"layout": "passed", "typography": "passed", "contentVisibility": "passed"},
+      "status": "passed",
+      "evidence": ["Verification/screenshots/uitest/18-watermark-list.png", "Verification/logs/uitest-final-unsubscribed.log"]
+    },
+    {
+      "id": "watermark-gate-close",
+      "kind": "route",
+      "requirement": "未订阅点击样式 → 全屏订阅页；关闭不进入取景页",
+      "entry": "水印相机 → 样式 1",
+      "expectedTarget": "全屏订阅页",
+      "observedTarget": "全屏订阅页，关闭后仍为 8 格列表",
+      "status": "passed",
+      "evidence": [
+        "Verification/screenshots/uitest/19-watermark-gate.png",
+        "Verification/logs/uitest-final-unsubscribed.log"
+      ]
+    },
+    {
+      "id": "camera-page",
+      "kind": "visual",
+      "requirement": "取景页黑底、相机/切换/相册控件、水印叠加层",
+      "page": "取景页",
+      "state": "模拟器无相机：显示不可用提示；水印层可见",
+      "device": "iPhone 16 Pro",
+      "aspects": {"layout": "passed", "icons": "passed", "contentVisibility": "passed"},
+      "status": "passed",
+      "evidence": ["Verification/screenshots/uitest/30-watermark-camera.png", "Verification/logs/uitest-entitled.log"]
+    },
+    {
+      "id": "photo-preview-save",
+      "kind": "output",
+      "requirement": "相册选图 → 水印合成预览 → 保存 → 成功提示",
+      "entry": "取景页 → 相册 → 选择测试图片 → 保存",
+      "expectedOutput": "成片预览页出现水印；保存后提示照片保存成功",
+      "observedOutput": "预览页显示水印与保存按钮；提示「照片保存成功」",
+      "status": "passed",
+      "evidence": [
+        "Verification/screenshots/uitest/51-photo-preview.png",
+        "Verification/screenshots/uitest/52-photo-saved.png",
+        "Verification/logs/uitest-photo-preview-save.log"
+      ]
+    },
+    {
+      "id": "settings-route",
+      "kind": "route",
+      "requirement": "指南针设置入口 → 三行设置页；无版本号",
+      "entry": "指南针 → 设置",
+      "expectedTarget": "设置页：设置/用户协议/隐私政策",
+      "observedTarget": "设置页：设置/用户协议/隐私政策，无版本号",
+      "status": "passed",
+      "evidence": ["Verification/screenshots/uitest/20-settings.png", "Verification/logs/uitest-final-unsubscribed.log"]
+    },
+    {
+      "id": "agreement-document",
+      "kind": "route",
+      "requirement": "用户协议模态 WKWebView、可返回、可刷新",
+      "entry": "设置 → 用户协议",
+      "expectedTarget": "用户协议网页",
+      "observedTarget": "用户协议网页，返回后回到设置",
+      "status": "passed",
+      "evidence": ["Verification/screenshots/uitest/21-user-agreement.png", "Verification/logs/uitest-final-unsubscribed.log"]
+    },
+    {
+      "id": "startup-paywall-route",
+      "kind": "route",
+      "requirement": "已走过引导且未订阅，重启显示全屏订阅页；关闭回到主界面",
+      "entry": "完成引导后终止并重启",
+      "expectedTarget": "全屏订阅页",
+      "observedTarget": "全屏订阅页；关闭后主界面，知悉/引导不重复出现",
+      "status": "passed",
+      "evidence": ["Verification/screenshots/uitest/22-startup-paywall.png", "Verification/logs/uitest-final-unsubscribed.log"]
+    },
+    {
+      "id": "subscription-content-regular",
+      "kind": "visual",
+      "requirement": "订阅页主视觉、权益、周/年方案、价格、周期、试用、CTA、恢复、条款、关闭一屏展示",
+      "page": "会员中心订阅页",
+      "state": "默认字号，iPhone 16 Pro 402×874",
+      "device": "iPhone 16 Pro",
+      "aspects": {"layout": "passed", "typography": "passed", "contentVisibility": "passed"},
+      "status": "passed",
+      "evidence": [
+        "Verification/screenshots/uitest/34-subscription-fullscreen.png",
+        "Verification/logs/uitest-entitled.log"
+      ]
+    },
+    {
+      "id": "subscription-content-se",
+      "kind": "visual",
+      "requirement": "引导订阅页与会员中心订阅页在 375×667 的 iPhone SE 上仍一屏完整展示",
+      "page": "引导订阅页 / 会员中心订阅页",
+      "state": "默认字号，iPhone SE 375×667",
+      "device": "iPhone SE (3rd generation)",
+      "aspects": {"layout": "passed", "typography": "passed", "contentVisibility": "passed"},
+      "status": "passed",
+      "evidence": [
+        "Verification/screenshots/uitest/60-onboarding-subscription-fit-se.png",
+        "Verification/screenshots/uitest/61-member-subscription-fit-se.png",
+        "Verification/logs/uitest-fit-se.log"
+      ]
+    },
+    {
+      "id": "entitled-ui",
+      "kind": "route",
+      "requirement": "已取得权益时受限入口直接放行（测试夹具预置权益，非真实购买）",
+      "entry": "水印相机 → 样式 1；计时器 → 开始记录；天气图层",
+      "expectedTarget": "取景页；计时器处理；图层切换",
+      "observedTarget": "取景页；设备不支持气压计提示；图层切换无订阅拦截",
+      "status": "passed",
+      "evidence": ["Verification/logs/uitest-entitled.log", "Verification/screenshots/uitest/30-watermark-camera.png"]
+    },
+    {
+      "id": "localization-login-gpt",
+      "kind": "static",
+      "requirement": "界面文案简体中文、无账号登录、无 GPT 模型/第三方未授权依赖",
+      "status": "passed",
+      "evidence": ["Verification/logs/static-checks.log"]
+    },
+    {
+      "id": "real-device-storekit",
+      "kind": "output",
+      "requirement": "真机传感器、真实相机拍照、真实 StoreKit 购买/恢复、远程天气/隐私数据",
+      "status": "unverified",
+      "required": false,
+      "reason": "当前环境无真实相机/气压计/磁力计与商店账号；代码和错误分支已实现，需真机与商店账号验证，未写成通过。",
+      "evidence": []
+    }
+  ]
+}
