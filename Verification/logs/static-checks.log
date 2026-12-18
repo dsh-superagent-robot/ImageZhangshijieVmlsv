@@ -1,0 +1,64 @@
+===== 文件指纹 =====
+b1ef93ef88418ea43f6633c342447bb80690642f7610ee5caea5443a10d48fca  架构方案.md
+a8a57968c6d4b8ccc6b87136090b926744d522de853c6366d293e1bf8049d437  AGENTS.md
+83d81c8b0b64626ce6b51d4859cda5e7428aded413988d532940c858e4414f84  需求文档.md
+a704a76f0d95169b2f4e73f1a747ff37e70ec62ef0054ac2289e0181b0e26b00  项目信息.json
+8f220a499f0566f1925900373d3256174d6265ed9d60d03a0efb07592d004ce9  API文档/快照清单.json
+
+===== project.yml 关键值 =====
+13:    PRODUCT_BUNDLE_IDENTIFIER: com.tracking.altitude.lunar
+18:    SWIFT_VERSION: "6.0"
+19:    SWIFT_STRICT_CONCURRENCY: complete
+21:    TARGETED_DEVICE_FAMILY: "1"
+34:        INFOPLIST_FILE: Sources/Resources/Info.plist
+36:        TARGETED_DEVICE_FAMILY: "1"
+37:        GENERATE_INFOPLIST_FILE: NO
+88:        PRODUCT_BUNDLE_IDENTIFIER: com.tracking.altitude.lunar.uitests
+90:        TARGETED_DEVICE_FAMILY: "1"
+91:        SWIFT_VERSION: "6.0"
+92:        GENERATE_INFOPLIST_FILE: YES
+
+===== 禁止通用禁签设置检查（无输出表示通过）=====
+
+===== 账号/登录/GPT 入口扫描（无输出表示通过）=====
+
+===== App Extension 源码/配置扫描（无输出表示未创建扩展）=====
+PlugIns: none
+
+===== 构建产物 Info.plist =====
+  "CFBundleDisplayName" => "户外指南针"
+  "CFBundleIdentifier" => "com.tracking.altitude.lunar"
+  "CFBundleShortVersionString" => "1.0.0"
+  "CFBundleVersion" => "1"
+  "NSAppTransportSecurity" => {
+  "NSCameraUsageDescription" => "用于水印相机拍摄带水印的照片。"
+  "NSLocationWhenInUseUsageDescription" => "用于在指南针、天气地图和水印中显示当前位置、方位与海拔信息。"
+  "NSMotionUsageDescription" => "用于水平仪读取设备倾斜角度。"
+  "NSPhotoLibraryAddUsageDescription" => "用于将拍摄或合成的水印照片保存到系统相册。"
+  "NSPhotoLibraryUsageDescription" => "用于从系统相册选择照片并制作水印成片。"
+  "UIDeviceFamily" => [
+
+===== UIDeviceFamily =====
+[1]
+===== 构建设置（关键项）=====
+    AD_HOC_CODE_SIGNING_ALLOWED = NO
+    CODE_SIGNING_ALLOWED = YES
+    CODE_SIGNING_REQUIRED = YES
+    DEPLOYMENT_TARGET_SETTING_NAME = IPHONEOS_DEPLOYMENT_TARGET
+    DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO
+    EFFECTIVE_SWIFT_VERSION = 6
+    IPHONEOS_DEPLOYMENT_TARGET = 16.0
+    PRODUCT_BUNDLE_IDENTIFIER = com.tracking.altitude.lunar
+    RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET = 17.0
+    SWIFT_STRICT_CONCURRENCY = complete
+    SWIFT_VERSION = 6.0
+    TARGETED_DEVICE_FAMILY = 1
+
+===== 本机化键与资源 =====
+DerivedData/Build/Products/Debug-iphonesimulator/ImageZhangshijieVmlsv.app/Assets.car
+DerivedData/Build/Products/Debug-iphonesimulator/ImageZhangshijieVmlsv.app/openGIF.gif
+DerivedData/Build/Products/Debug-iphonesimulator/ImageZhangshijieVmlsv.app/UserAgreement.html
+Localizable.strings
+
+===== 扩展验证脚本 =====
+{"version": 1, "status": "passed", "app": "DerivedData/Build/Products/Debug-iphonesimulator/ImageZhangshijieVmlsv.app", "mainBundleId": "com.tracking.altitude.lunar", "expectedMainBundleId": "com.tracking.altitude.lunar", "mainDeviceFamily": [1], "extensions": [], "errors": []}

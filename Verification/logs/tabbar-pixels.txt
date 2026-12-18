@@ -1,0 +1,13 @@
+Screenshot: Verification/screenshots/uitest/10-compass.png (1206x2622 px = 402x874 pt @3x)
+Tab bar background and bottom safe area samples (x,y in pixels, top-left origin):
+size 1206 2622
+150,2550: 42 42 42 255
+600,2400: 42 42 42 255
+600,2340: 0 0 0 255
+600,2595: 74 74 74 255
+
+Level disk and bubble samples (11-level.png):
+size 1206 2622
+603,1311: 40 40 40 255
+603,1317: 46 158 74 255
+603,1200: 40 40 40 255

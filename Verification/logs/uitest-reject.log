@@ -1,0 +1,137 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project ImageZhangshijieVmlsv.xcodeproj -scheme ImageZhangshijieVmlsv -destination "platform=iOS Simulator,id=C77C9031-1D55-4C92-83DF-0300CFC22F42" -derivedDataPath ./DerivedData -resultBundlePath Verification/OGCReject.xcresult "-only-testing:ImageZhangshijieVmlsvUITests/OGCFlowUITests/testRejectUsageTerminatesApp"
+
+Writing result bundle at path:
+	/Users/bioc/rea-factory-workflow/projects/ImageZhangshijieVmlsv/Verification/OGCReject.xcresult
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'ImageZhangshijieVmlsvUITests' in project 'ImageZhangshijieVmlsv'
+        ➜ Explicit dependency on target 'ImageZhangshijieVmlsv' in project 'ImageZhangshijieVmlsv'
+    Target 'ImageZhangshijieVmlsv' in project 'ImageZhangshijieVmlsv' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk /Users/bioc/rea-factory-workflow/projects/ImageZhangshijieVmlsv/DerivedData/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c04435d3147121984ba087c28d913653d626.sdkstatcache
+    cd /Users/bioc/rea-factory-workflow/projects/ImageZhangshijieVmlsv/ImageZhangshijieVmlsv.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -o /Users/bioc/rea-factory-workflow/projects/ImageZhangshijieVmlsv/DerivedData/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c04435d3147121984ba087c28d913653d626.sdkstatcache
+
+PruneExplicitPrecompiledModules /Users/bioc/rea-factory-workflow/projects/ImageZhangshijieVmlsv/DerivedData/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/bioc/rea-factory-workflow/projects/ImageZhangshijieVmlsv/DerivedData/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/bioc/rea-factory-workflow/projects/ImageZhangshijieVmlsv/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+2026-12-18 20:47:20.957 xcodebuild[98776:24622409] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 20:47:21.649143+0800 ImageZhangshijieVmlsvUITests-Runner[98786:24622650] [Default] Running tests...
+objc[98786]: Class AKAlertImageURLProvider is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_22C150/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AuthKit.framework/AuthKit (0x11a6e9878) and /Library/Developer/CoreSimulator/Volumes/iOS_22C150/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AuthKitUI.framework/AuthKitUI (0x700bc79820). One of the two will be used. Which one is undefined.
+objc[98786]: Class AKBiometricRatchetUtility is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_22C150/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AuthKit.framework/AuthKit (0x11a6eb1f0) and /Library/Developer/CoreSimulator/Volumes/iOS_22C150/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AuthKitUI.framework/AuthKitUI (0x700bc79898). One of the two will be used. Which one is undefined.
+Test Suite 'Selected tests' started at 2026-12-18 20:47:22.143.
+Test Suite 'ImageZhangshijieVmlsvUITests.xctest' started at 2026-12-18 20:47:22.144.
+Test Suite 'OGCFlowUITests' started at 2026-12-18 20:47:22.144.
+Test Case '-[ImageZhangshijieVmlsvUITests.OGCFlowUITests testRejectUsageTerminatesApp]' started.
+    t =     0.00s Start Test at 2026-12-18 20:47:22.144
+    t =     0.02s Set Up
+    t =     0.02s Open com.tracking.altitude.lunar
+    t =     0.02s     Launch com.tracking.altitude.lunar
+2026-12-18 20:47:22.203 xcodebuild[98776:24622409] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-18 20:47:22.203 xcodebuild[98776:24622409] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-18 20:47:22.208 xcodebuild[98776:24622409] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     0.47s         Setting up automation session
+objc[98786]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_22C150/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x14f3e8398) and /Library/Developer/CoreSimulator/Volumes/iOS_22C150/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x7011cb0310). One of the two will be used. Which one is undefined.
+    t =     1.13s         Wait for com.tracking.altitude.lunar to idle
+<unknown>:0: warning: -[ImageZhangshijieVmlsvUITests.OGCFlowUITests testRejectUsageTerminatesApp] : __delegate_identifier__:Performance Diagnostics__:::____message__: This method can cause UI unresponsiveness if invoked on the main thread. Instead, consider waiting for the `-locationManagerDidChangeAuthorization:` callback and checking `authorizationStatus` first.
+    t =     2.29s Waiting 30.0s for "onboarding_continue" Button to exist
+    t =     3.37s     Checking `Expect predicate `existsNoRetry == 1` for object "onboarding_continue" Button`
+    t =     3.37s         Checking existence of `"onboarding_continue" Button`
+    t =     3.42s Find the Target Application 'com.tracking.altitude.lunar'
+    t =     3.47s Added attachment named '01-onboarding-page1'
+    t =     3.47s Tap "onboarding_continue" Button
+    t =     3.47s     Wait for com.tracking.altitude.lunar to idle
+    t =     3.47s     Find the "onboarding_continue" Button
+    t =     3.48s     Check for interrupting elements affecting "onboarding_continue" Button
+    t =     3.48s     Synthesize event
+    t =     3.78s     Wait for com.tracking.altitude.lunar to idle
+    t =     3.78s Waiting 10.0s for "水印相机" StaticText to exist
+    t =     4.84s     Checking `Expect predicate `existsNoRetry == 1` for object "水印相机" StaticText`
+    t =     4.84s         Checking existence of `"水印相机" StaticText`
+    t =     4.88s Find the Target Application 'com.tracking.altitude.lunar'
+    t =     4.92s Added attachment named '02-onboarding-page2'
+    t =     4.92s Tap "onboarding_continue" Button
+    t =     4.92s     Wait for com.tracking.altitude.lunar to idle
+    t =     4.92s     Find the "onboarding_continue" Button
+    t =     4.94s     Check for interrupting elements affecting "onboarding_continue" Button
+    t =     4.95s     Synthesize event
+    t =     5.23s     Wait for com.tracking.altitude.lunar to idle
+    t =     5.24s Waiting 10.0s for "解锁全部户外工具" StaticText to exist
+    t =     6.31s     Checking `Expect predicate `existsNoRetry == 1` for object "解锁全部户外工具" StaticText`
+    t =     6.31s         Checking existence of `"解锁全部户外工具" StaticText`
+    t =     6.34s Find the Target Application 'com.tracking.altitude.lunar'
+    t =     6.38s Added attachment named '03-onboarding-subscription'
+    t =     6.38s Waiting 10.0s for "subscription_close" Button to exist
+    t =     7.46s     Checking `Expect predicate `existsNoRetry == 1` for object "subscription_close" Button`
+    t =     7.46s         Checking existence of `"subscription_close" Button`
+    t =     7.49s Tap "subscription_close" Button
+    t =     7.49s     Wait for com.tracking.altitude.lunar to idle
+    t =     7.49s     Find the "subscription_close" Button
+    t =     7.50s     Check for interrupting elements affecting "subscription_close" Button
+    t =     7.51s     Synthesize event
+    t =     7.79s     Wait for com.tracking.altitude.lunar to idle
+    t =     7.80s Waiting 10.0s for "残忍拒绝" Button to exist
+    t =     8.87s     Checking `Expect predicate `existsNoRetry == 1` for object "残忍拒绝" Button`
+    t =     8.87s         Checking existence of `"残忍拒绝" Button`
+    t =     8.88s Tap "残忍拒绝" Button
+    t =     8.88s     Wait for com.tracking.altitude.lunar to idle
+    t =     8.88s     Find the "残忍拒绝" Button
+    t =     8.89s     Check for interrupting elements affecting "残忍拒绝" Button
+    t =     8.90s     Synthesize event
+2026-12-18 20:47:31.133 xcodebuild[98776:24622409] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 20:47:31.133 xcodebuild[98776:24622409] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     9.19s     Wait for com.tracking.altitude.lunar to idle
+    t =     9.19s Wait for com.tracking.altitude.lunar to become Not Running
+    t =     9.19s Open com.tracking.altitude.lunar
+    t =     9.19s     Launch com.tracking.altitude.lunar
+2026-12-18 20:47:31.336 xcodebuild[98776:24622409] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-18 20:47:31.336 xcodebuild[98776:24622409] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-18 20:47:31.338 xcodebuild[98776:24622409] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     9.40s         Setting up automation session
+    t =    10.08s         Wait for com.tracking.altitude.lunar to idle
+    t =    11.21s Waiting 20.0s for "onboarding_continue" Button to exist
+    t =    12.29s     Checking `Expect predicate `existsNoRetry == 1` for object "onboarding_continue" Button`
+    t =    12.29s         Checking existence of `"onboarding_continue" Button`
+    t =    12.33s Tear Down
+    t =    12.34s Checking for reports corresponding to termination of 1 app(s).
+Test Case '-[ImageZhangshijieVmlsvUITests.OGCFlowUITests testRejectUsageTerminatesApp]' passed (32.371 seconds).
+Test Suite 'OGCFlowUITests' passed at 2026-12-18 20:47:54.516.
+	 Executed 1 test, with 0 failures (0 unexpected) in 32.371 (32.372) seconds
+Test Suite 'ImageZhangshijieVmlsvUITests.xctest' passed at 2026-12-18 20:47:54.516.
+	 Executed 1 test, with 0 failures (0 unexpected) in 32.371 (32.373) seconds
+Test Suite 'Selected tests' passed at 2026-12-18 20:47:54.517.
+	 Executed 1 test, with 0 failures (0 unexpected) in 32.371 (32.374) seconds
+2026-12-18 20:47:54.566 xcodebuild[98776:24622409] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 20:47:54.566 xcodebuild[98776:24622409] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 20:47:54.578 xcodebuild[98776:24622409] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 20:47:54.578 xcodebuild[98776:24622409] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 20:48:29.391 xcodebuild[98776:24622409] [MT] IDETestOperationsObserverDebug: 68.456 elapsed -- Testing started completed.
+2026-12-18 20:48:29.391 xcodebuild[98776:24622409] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-18 20:48:29.391 xcodebuild[98776:24622409] [MT] IDETestOperationsObserverDebug: 68.456 sec, +68.456 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/bioc/rea-factory-workflow/projects/ImageZhangshijieVmlsv/Verification/OGCReject.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

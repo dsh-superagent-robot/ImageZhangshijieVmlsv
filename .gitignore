@@ -22,3 +22,7 @@ Podfile.lock
 /build/
 /DerivedData/
 /AGENTS.md
+
+# Verification runtime bundles
+Verification/*.xcresult/
+Verification/attachments*/

@@ -1,0 +1,33 @@
+frames 3
+gif {
+    CanvasPixelHeight = 220;
+    CanvasPixelWidth = 220;
+    FrameInfo =     (
+                {
+            DelayTime = "0.04";
+            UnclampedDelayTime = "0.04";
+        },
+                {
+            DelayTime = "0.04";
+            UnclampedDelayTime = "0.04";
+        },
+                {
+            DelayTime = "0.04";
+            UnclampedDelayTime = "0.04";
+        }
+    );
+    HasGlobalColorMap = 1;
+    LoopCount = 0;
+}
+0 {
+    DelayTime = "0.04";
+    UnclampedDelayTime = "0.04";
+} 220 220
+1 {
+    DelayTime = "0.04";
+    UnclampedDelayTime = "0.04";
+} 220 220
+2 {
+    DelayTime = "0.04";
+    UnclampedDelayTime = "0.04";
+} 220 220
