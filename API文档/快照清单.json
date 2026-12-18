@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "projectName": "ImageZhangshijieVmlsv",
+  "sourceDir": "/Users/bioc/Documents/GitHub/AITemplate/Prompt/factory/通用/API文档",
+  "inputSha256": "30d50460e237c96456ffea75af4ef7045275e67323cd1efa92781eaaa5e865e4",
+  "files": [],
+  "mapping": {
+    "mappings": [],
+    "unmatched": [
+      "【req-1，需求 L1–L405】天气地图的实时天气图层与天气预警数据源（§7.1）无匹配接口文档",
+      "【req-1，需求 L1–L405】启动与页面事件的统计/归因 SDK（§3.1、§3.4、§4.1）无匹配接入文档",
+      "【req-2，需求 L406–L825】本块无匹配候选接口文档；7.6 图层站点路径需新项目确定、私有网关细节待项目方指定，10.2 协议文档地址及 11.2 季订阅商品标识待补充；其余按原需求实现，第三方端点待配置确认后接入。",
+      "【req-3，需求 L826–L1065】天气图层数据：原文仅给出 weather.com.cn 相关域名，7 个图层的具体路径、请求参数、响应字段及配置获取方式均未确定（D-22），无对应接口文档，暂不能形成可接入的接口约定。",
+      "【req-3，需求 L826–L1065】天气私有补充数据源：原文仅说明用于补充天气要素，接入地址、协议、鉴权和字段均未指定，无接口文档，暂不能接入。",
+      "【req-4，需求 L1066–L1119】本块无需 API 接入，按原需求本地实现"
+    ],
+    "conflicts": [
+      {
+        "requirement": "【req-2，需求 L406–L825】11.1 推广页/引导流程",
+        "document": "AGENTS.md",
+        "detail": "原文将推广页设为引导第4页，固定规则要求首次引导固定3页且第3页为引导订阅页，不得增加功能介绍页或重复订阅页；接入需按3页结构收口。",
+        "source": "project-rule"
+      },
+      {
+        "requirement": "【req-2，需求 L406–L825】9.5 相册选图权限引导",
+        "document": "AGENTS.md",
+        "detail": "原文沿用第三方选择器英文权限引导（Allow %@ to access...），固定规则要求用户可见文案及权限说明使用简体中文；接入须改为可配置中文文案，否则冲突。",
+        "source": "project-rule"
+      },
+      {
+        "requirement": "【req-2，需求 L406–L825】7.6 天气数据请求",
+        "document": "AGENTS.md",
+        "detail": "原文直接写死 weather.com.cn 第三方域名及 http 端点，固定规则要求第三方地址经配置接口获取；接入需改为配置下发或明确公开端点例外。",
+        "source": "project-rule"
+      },
+      {
+        "requirement": "【req-4，需求 L1066–L1119】启动与首次使用：引导分页3个介绍页且不可滑动",
+        "document": "AGENTS.md",
+        "detail": "固定规则要求引导共3页：前两页为功能介绍并支持滑动，第3页为订阅页；验收第1条写3个介绍页且只能点「继续」、不可滑动，页数与交互冲突。",
+        "source": "project-rule"
+      }
+    ],
+    "reviews": []
+  }
+}
